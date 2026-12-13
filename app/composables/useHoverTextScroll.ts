@@ -72,6 +72,9 @@ export function useHoverTextScroll(
   let resizeObs: ResizeObserver | null = null
   let mutationObs: MutationObserver | null = null
   let activeElement: HTMLElement | null = null
+  // The element that carries the scroll styles, if any. Rows that were never hovered are not touched on release:
+  // writing `scrollLeft` forces a style recalculation, and virtual lists dispose many rows while they scroll
+  let styledElement: HTMLElement | null = null
 
   function getEl(): HTMLElement | null {
     return toValue(elRef) as HTMLElement | null
@@ -115,12 +118,17 @@ export function useHoverTextScroll(
   // -- Style helpers ----------------------------------------------------------
 
   function applyScrollStyles(el: HTMLElement) {
+    styledElement = el
     el.style.overflowX = 'auto'
     el.style.textOverflow = 'clip'
     el.setAttribute(SCROLLBAR_HIDE_ATTR, '')
   }
 
   function removeScrollStyles(el: HTMLElement) {
+    if (styledElement === el) {
+      styledElement = null
+    }
+
     el.style.removeProperty('overflow-x')
     el.style.removeProperty('text-overflow')
     el.removeAttribute(SCROLLBAR_HIDE_ATTR)
@@ -129,7 +137,7 @@ export function useHoverTextScroll(
   function releaseTarget(el: HTMLElement | null) {
     cancelAnimation()
     detachHoverObservers()
-    if (el) {
+    if (el && el === styledElement) {
       el.scrollLeft = 0
       removeScrollStyles(el)
     }
