@@ -7,6 +7,12 @@ this layer's manifest alongside Vue and either Nuxt 4.7 or Nuxt 5. When extendin
 layer's manifest instead. The host chooses whether to register `@nuxt/scripts`
 or `@nuxt/eslint`. Add them to the host's `modules` if you rely on their features.
 
+Nuxt 5 hosts install `nitro` 3 alongside Nuxt. Nuxt 4.7 hosts can keep Nitro 2.
+The layer no longer sets `future.compatibilityVersion` or disables server utility scanning.
+On Nuxt 4.7, apps that previously inherited version 5 defaults (including typed route fetches)
+can keep them by setting `future: { compatibilityVersion: 5 }` in the app. Set
+`experimental: { nitroAutoImports: true }` too if the app relies on Nitro auto-imports in that mode.
+
 ## API catalog
 
 Run the catalog from the consuming Nuxt app with Bun and Vue installed.
