@@ -3,7 +3,7 @@
 Nuxt layer with shared app helpers: value format/parse, data types, filter/search/sort/group, files, i18n, and related composables/models.
 
 Add the checkout to `extends` in `nuxt.config.ts` and install the dependencies from
-this layer's manifest alongside Vue. When extending UI or ExtendedUI, use that
+this layer's manifest alongside Vue and either Nuxt 4.7 or Nuxt 5. When extending UI or ExtendedUI, use that
 layer's manifest instead. The host chooses whether to register `@nuxt/scripts`
 or `@nuxt/eslint`. Add them to the host's `modules` if you rely on their features.
 
