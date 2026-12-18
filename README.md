@@ -9,8 +9,8 @@ or `@nuxt/eslint`. Add them to the host's `modules` if you rely on their feature
 
 ## Type checking
 
-Run `pnpm typecheck` from the layer checkout. Nuxt prepares the project references, then TypeScript 7.1 checks
-them with the [Vue content mapper](https://github.com/vuejs/language-tools/pull/6170) on the app project.
+Run `pnpm typecheck` from the layer checkout. Nuxt adds the [Vue content mapper](https://github.com/vuejs/language-tools/pull/6170)
+to the generated app config only when this layer is the root. TypeScript 7.1 checks all four Nuxt projects.
 The API catalog uses the TypeScript 6 JavaScript API under the `typescript-browser` alias.
 
 ## API catalog
