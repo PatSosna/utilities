@@ -1,0 +1,9 @@
+{
+  "extends": "./.nuxt/tsconfig.app.json",
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "include": ["app/**/*", "test/**/*", "recipes/**/*"]
+    }
+  ]
+}
